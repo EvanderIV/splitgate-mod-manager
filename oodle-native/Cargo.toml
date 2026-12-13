@@ -1,0 +1,20 @@
+[package]
+name = "sgmm-oodle"
+version = "1.0.0"
+edition = "2021"
+description = "Splitgate Mod Manager: native Oodle decompression helper (no Wine, no Oodle DLL)"
+# GPL because oozextract describes itself as a Rust port of powzix's ooz, whose Kraken decoder is GPL-3.0-or-later
+# (vendor/oozextract/LICENSING.md). This helper is a separate program the manager talks to through a pipe, so the
+# manager's own licence is not affected; every build ships this program's source (sgmm-oodle-source.zip).
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+oozextract = { path = "vendor/oozextract", features = ["x86_sse"] }   # SSE2 only: every x86-64 CPU has it
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"    # a bad block must become an error answer, not kill the helper
+strip = true

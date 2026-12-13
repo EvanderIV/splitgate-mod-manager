@@ -1,0 +1,35 @@
+# build output
+build/
+dist/
+__pycache__/
+*.pyc
+oodle-native/target/
+launcher/*.exe
+
+# built/downloaded binaries (rebuilt by build.py; repak is fetched separately)
+sgmm/bin/
+sgmm/licenses/*.zip
+
+# UE4SS binaries: licence of one bundled component (UEPseudo) still unconfirmed, docs/LICENSES.md item 1
+sgmm/ue4ss/
+
+# 1047 Games artwork: not ours to redistribute, docs/LICENSES.md item 2
+assets/textures/
+sgmm/assets/banner.jpg
+sgmm/assets/showcase.jpg
+sgmm/assets/logo.png
+sgmm/assets/app.ico
+sgmm/assets/app_96.png
+sgmm/assets/t_*.jpg
+
+# game content never goes in git
+*.wem
+*.mp3
+*.wav
+*.pak
+*.bnk
+*.dll
+*.exe
+.env*
+*.key
+*.pem

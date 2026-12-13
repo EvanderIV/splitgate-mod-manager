@@ -1,0 +1,33 @@
+# oozextract 0.5.7 (MIT, https://github.com/lvlvllvlvllvlvl/oozextract), vendored for the Splitgate Mod Manager's
+# native Oodle helper (../../src/main.rs). Trimmed: library only, no CLI/async/tokio/wasm/benches, and every
+# dependency pinned to a version that builds with the Rust in Ubuntu 24.04 (1.75), so builds don't drift.
+# Source changes from the published crate: build.rs removed (see `build`), and one `first_chunk()` call in
+# src/algorithm/bitknit.rs replaced by its older equivalent (marked "sgmm:"). Nothing else under src/ differs.
+[package]
+edition = "2021"
+name = "oozextract"
+version = "0.5.7"
+build = false          # its build.rs only declared a check-cfg, in syntax Rust 1.75 rejects
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "Open source Kraken / Mermaid / Selkie / Leviathan / LZNA / Bitknit decompressor"
+license = "MIT"
+repository = "https://github.com/lvlvllvlvllvlvl/oozextract"
+
+[features]
+async = []
+verbose_errors = []
+x86_sse = []
+
+[lib]
+name = "oozextract"
+path = "src/lib.rs"
+
+[dependencies]
+bytemuck = "=1.19.0"
+bytes = "=1.8.0"
+futures = { version = "=0.3.31", default-features = false }
+log = "=0.4.22"
+wide = "=0.7.28"
