@@ -1,4 +1,4 @@
-"""Builds docs/banner.png (1280x640, GitHub's social-preview size): typographic key art in Orbitron.
+"""Builds docs/banner.png (1280x394): typographic key art in Orbitron.
 Background: assets/textures/splash.jpg (1047 Games art, not in the repo; see docs/LICENSES.md item 2)."""
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -26,14 +26,18 @@ def font(size, weight):
 
 d = ImageDraw.Draw(img)
 x = 64
-d.rectangle([x, 196, x + 84, 202], fill=BLUE)
-d.text((x, 222), "SPLITGATE", font=font(66, 900), fill=NAVY)
-d.text((x, 304), "MOD MANAGER", font=font(40, 700), fill=BLUE)
-d.text((x, 372), "Install, stack, and switch mods", font=font(24, 500), fill=NAVY)
-d.text((x, 408), "for Splitgate 1.", font=font(24, 500), fill=NAVY)
-d.text((x, 454), "Active support for Windows and Linux", font=font(14, 500), fill=(120, 135, 160))
-d.text((x, H - 54), "Unofficial. Not affiliated with 1047 Games.", font=font(14, 500), fill=(60, 75, 105))
+d.rectangle([x, 182, x + 84, 188], fill=BLUE)
+d.text((x, 208), "SPLITGATE", font=font(66, 900), fill=NAVY)
+d.text((x, 290), "MOD MANAGER", font=font(40, 700), fill=BLUE)
+d.text((x, 358), "Install, stack, and switch mods", font=font(24, 500), fill=NAVY)
+d.text((x, 394), "for Splitgate 1.", font=font(24, 500), fill=NAVY)
+d.text((x, 440), "Active support for Windows and Linux", font=font(14, 500), fill=(120, 135, 160))
+d.text((x, 472), "Unofficial. Not affiliated with 1047 Games.", font=font(14, 500), fill=(60, 75, 105))
 
+# keep only the band between these rows of the 640 px-tall composition
+TOP, BOTTOM = 111, 505
+img = img.crop((0, TOP, W, BOTTOM))
+H = BOTTOM - TOP
 out = os.path.join(ROOT, "docs", "banner.png")
 # rounded corners (GitHub's README can't round an image with CSS, so they are baked in as transparency)
 R = 32
