@@ -1,3 +1,5 @@
+![Splitgate Mod Manager](docs/banner.png)
+
 # Splitgate Mod Manager
 
 Installs and composes audio mods for Splitgate. Players: run `SplitgateModManager.exe` (Windows) or

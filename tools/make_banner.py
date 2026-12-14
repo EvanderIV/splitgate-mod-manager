@@ -1,0 +1,38 @@
+"""Builds docs/banner.png (1280x640, GitHub's social-preview size): typographic key art in Orbitron.
+Background: assets/textures/splash.jpg (1047 Games art, not in the repo; see docs/LICENSES.md item 2)."""
+import os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W, H = 1280, 640
+NAVY, BLUE = (11, 27, 58), (22, 120, 235)
+
+bg = Image.open(os.path.join(ROOT, "assets", "textures", "splash.jpg")).convert("RGB")
+bg = bg.crop((0, 120, 3840, 2040)).resize((W, H), Image.LANCZOS)
+
+# soften the left third so the type reads cleanly
+veil = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+d = ImageDraw.Draw(veil)
+for x in range(0, 560):
+    d.line([(x, 0), (x, H)], fill=(255, 255, 255, int(150 * (1 - x / 560))))
+img = Image.alpha_composite(bg.convert("RGBA"), veil)
+
+font_path = os.path.join(ROOT, "sgmm", "assets", "Orbitron.ttf")
+def font(size, weight):
+    f = ImageFont.truetype(font_path, size)
+    try: f.set_variation_by_axes([weight])
+    except Exception: pass
+    return f
+
+d = ImageDraw.Draw(img)
+x = 64
+d.rectangle([x, 196, x + 84, 202], fill=BLUE)
+d.text((x, 222), "SPLITGATE", font=font(66, 900), fill=NAVY)
+d.text((x, 304), "MOD MANAGER", font=font(40, 700), fill=BLUE)
+d.text((x, 376), "Install, stack and switch mods", font=font(19, 500), fill=NAVY)
+d.text((x, 404), "for Splitgate 1. Windows and Linux.", font=font(19, 500), fill=NAVY)
+d.text((x, H - 54), "Unofficial. Not affiliated with 1047 Games.", font=font(14, 500), fill=(60, 75, 105))
+
+out = os.path.join(ROOT, "docs", "banner.png")
+img.convert("RGB").save(out, optimize=True)
+print(out, os.path.getsize(out))
