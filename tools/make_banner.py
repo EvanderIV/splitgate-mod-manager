@@ -29,8 +29,9 @@ x = 64
 d.rectangle([x, 196, x + 84, 202], fill=BLUE)
 d.text((x, 222), "SPLITGATE", font=font(66, 900), fill=NAVY)
 d.text((x, 304), "MOD MANAGER", font=font(40, 700), fill=BLUE)
-d.text((x, 376), "Install, stack and switch mods", font=font(19, 500), fill=NAVY)
-d.text((x, 404), "for Splitgate 1. Windows and Linux.", font=font(19, 500), fill=NAVY)
+d.text((x, 372), "Install, stack, and switch mods", font=font(24, 500), fill=NAVY)
+d.text((x, 408), "for Splitgate 1.", font=font(24, 500), fill=NAVY)
+d.text((x, 454), "Windows and Linux", font=font(14, 500), fill=(120, 135, 160))
 d.text((x, H - 54), "Unofficial. Not affiliated with 1047 Games.", font=font(14, 500), fill=(60, 75, 105))
 
 out = os.path.join(ROOT, "docs", "banner.png")
